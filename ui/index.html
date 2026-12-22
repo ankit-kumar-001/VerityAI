@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VerityAI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <h1>VerityAI</h1>
+  <p>Ask questions about your documents and check the source excerpts.</p>
+  <p id="status" role="status">Checking connection…</p>
+
+  <h2>Documents</h2>
+  <form id="upload-form">
+    <label>Files <input id="files" type="file" accept=".pdf,.html,.htm,.md,.markdown,.txt" multiple required></label>
+    <details>
+      <summary>Optional document information</summary>
+      <label>Product <input name="product"></label>
+      <label>Version <input name="version"></label>
+      <label>Environment <input name="environment"></label>
+      <label>Document family <input name="family_id"></label>
+    </details>
+    <p>PDF, HTML, Markdown or TXT. Up to 20 files, 10 MiB each. Live uploads send document text and embeddings to Pinecone.</p>
+    <button id="upload" type="submit">Upload documents</button>
+  </form>
+  <p id="upload-status" role="status"></p>
+  <button id="refresh" type="button">Refresh documents</button>
+  <ul id="documents"></ul>
+  <details>
+    <summary>View selected document</summary>
+    <div id="source"></div>
+  </details>
+
+  <h2>Ask a question</h2>
+  <form id="question-form">
+    <label>Question <textarea id="question" rows="3" maxlength="2000" required></textarea></label>
+    <details>
+      <summary>Optional answer context</summary>
+      <label>Product <input id="product"></label>
+      <label>Version <input id="version"></label>
+      <label>Environment <input id="environment"></label>
+    </details>
+    <button id="ask" type="submit">Ask</button>
+  </form>
+  <div id="answer" aria-live="polite"></div>
+  <p>Model answers can be wrong. Check the cited evidence.</p>
+</body>
+</html>

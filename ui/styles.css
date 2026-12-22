@@ -1,0 +1,17 @@
+body {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px;
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+label { display: block; margin: 8px 0; }
+input, textarea, button { font: inherit; }
+textarea { display: block; width: 100%; box-sizing: border-box; }
+button, summary { cursor: pointer; }
+button { margin: 4px 0; }
+button:disabled { cursor: wait; }
+details { margin: 12px 0; }
+blockquote { margin: 12px 0; padding-left: 12px; border-left: 3px solid #aaa; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
